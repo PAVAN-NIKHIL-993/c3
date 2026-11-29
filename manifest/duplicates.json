@@ -1,0 +1,42 @@
+[
+  {
+    "sha256": "0be91fdcd37e7b251051a41af36d7cc42a528c3a6390b05ce807ce51b2093e81",
+    "kept": "file_00000000297c71fab4e12fa3b53d65c4.dat",
+    "sha256_on_disk": "0be91fdcd37e7b251051a41af36d7cc42a528c3a6390b05ce807ce51b2093e81",
+    "aliases": [
+      "file_000000004ac871fa85315bf42ca90341.dat"
+    ]
+  },
+  {
+    "sha256": "0cd2dc0889a61e4d1cf21c816c6f6caed76b9dcf1dc9708df52dff5545b2cc26",
+    "kept": "file_0000000014b471fab837411d781f4bce.dat",
+    "sha256_on_disk": "0cd2dc0889a61e4d1cf21c816c6f6caed76b9dcf1dc9708df52dff5545b2cc26",
+    "aliases": [
+      "file_00000000bca871fdb6f7449f7e555f7e.dat"
+    ]
+  },
+  {
+    "sha256": "527e18ed43c46f25852e04fb5ce9c6c881687406aa53e24f8b69b2e50f8b0625",
+    "kept": "file-6Q2GXQKE35YioBr15RHDSp.dat",
+    "sha256_on_disk": "527e18ed43c46f25852e04fb5ce9c6c881687406aa53e24f8b69b2e50f8b0625",
+    "aliases": [
+      "file-DnLtXXWkzehXdF1kEq6us5.dat"
+    ]
+  },
+  {
+    "sha256": "6d663009dbca5057302dcc0b0d18a4182b6e27804a45d7b101bec6c1fca19ec7",
+    "kept": "file_00000000ba9c71f59064540caf45ecb9.dat",
+    "sha256_on_disk": "6d663009dbca5057302dcc0b0d18a4182b6e27804a45d7b101bec6c1fca19ec7",
+    "aliases": [
+      "file_00000000dff871fba2ae871b935aac57.dat"
+    ]
+  },
+  {
+    "sha256": "aee1a24e384bbd4257a469bd71a853de7fa2ba960ef23517782800f55f0ed723",
+    "kept": "file_00000000204071fda49994955f8fbc3e.dat",
+    "sha256_on_disk": "aee1a24e384bbd4257a469bd71a853de7fa2ba960ef23517782800f55f0ed723",
+    "aliases": [
+      "file_00000000337871fdaea33af922aacad5.dat"
+    ]
+  }
+]

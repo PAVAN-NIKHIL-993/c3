@@ -1,0 +1,168 @@
+{
+  "schema_version": 1,
+  "generated_from": {
+    "google_drive_folder": "unknown",
+    "google_drive_folder_id": "1j9AzwTdIaZm1z2ngNVuLrEN3WxO2JDAa",
+    "google_drive_folder_url": "https://drive.google.com/drive/folders/1j9AzwTdIaZm1z2ngNVuLrEN3WxO2JDAa",
+    "uploaded_dat_files": 81,
+    "note": "Every .dat blob was classified by content, never by extension. Published copies redact WiFi credentials found in 3 sketches; originals stay in the source folder."
+  },
+  "redactions": [
+    {"find": "\"GPT_PEND 1\"", "replace": "\"YOUR_WIFI_SSID\""},
+    {"find": "\"123123124\"", "replace": "\"YOUR_WIFI_PASSWORD\""}
+  ],
+  "projects": {
+    "max30102-patient-monitor": {
+      "title": "MAX30102 patient monitor — ESP32 firmware and React dashboard",
+      "summary": "A pulse-oximetry / PPG patient-monitor project: ESP32 firmware driving a MAX30102 (and MAX30105 + MPU6050) sensor, paired with a Vite + React + TypeScript dashboard that renders the PPG waveform, vitals and a patient directory. The web side is a complete, readable app tree reconstructed from individual pasted files.",
+      "highlights": [
+        "ESP32-C3 PlatformIO firmware that samples MAX30102 and streams readings",
+        "Second, smaller MAX30105 + MPU6050 sketch for motion-compensated PPG",
+        "React dashboard: App shell, MonitorHeader, VitalSign cards, WaveformCanvas and PPGAnalysisCanvas, patient grid and intro screen",
+        "Tooling config recovered as real files (package.json, tsconfig.json, vite.config.ts, index.css)"
+      ],
+      "caveats": [
+        "The dashboard and firmware were uploaded as separate pasted snippets; the tree mirrors the import paths they reference but has not been built or run.",
+        "Renamed files reflect what the code does (e.g. PPGAnalysisCanvas.tsx from its PPGAnalysisCanvasProps interface), not necessarily the original filenames."
+      ],
+      "artifacts": [
+        {"dat": "file_0000000035607207abf4e82256a30dab.dat", "path": "firmware/esp32-max30102-ppg-monitor.cpp", "title": "ESP32 MAX30102 PPG monitor (Arduino)", "role": "firmware"},
+        {"dat": "file_000000001f8472078b8fb8c0424fb462.dat", "path": "firmware/esp32-c3-platformio-main.cpp", "title": "ESP32-C3 PlatformIO sketch with platformio.ini header", "role": "firmware"},
+        {"dat": "file-6Q2GXQKE35YioBr15RHDSp.dat", "path": "firmware/esp32-max30105-mpu6050.cpp", "title": "MAX30105 + MPU6050 PPG sketch", "role": "firmware"},
+        {"dat": "file_0000000028b072088ec2bde51f6d5988.dat", "path": "web-app/index.html", "title": "Vite entry HTML", "role": "web"},
+        {"dat": "file_00000000db4c720881004debf82fa52b.dat", "path": "web-app/src/utils/ppgSignal.ts", "title": "PPG signal simulation and types", "role": "web"},
+        {"dat": "file_0000000073fc7208acb16b174761c059.dat", "path": "web-app/src/App.tsx", "title": "Dashboard application shell", "role": "web"},
+        {"dat": "file_0000000043707208b19912d30e2f0fa9.dat", "path": "web-app/src/main.tsx", "title": "React entry point", "role": "web"},
+        {"dat": "file_0000000018e8720896e23d20ee0186f5.dat", "path": "web-app/src/components/MonitorHeader.tsx", "title": "MonitorHeader component", "role": "web"},
+        {"dat": "file_00000000bbb07208affa330d6e06279f.dat", "path": "web-app/src/components/VitalSign.tsx", "title": "VitalSign card component", "role": "web"},
+        {"dat": "file_000000005c0c72089e77332b60c4ead4.dat", "path": "web-app/src/components/WaveformCanvas.tsx", "title": "WaveformCanvas — live PPG trace", "role": "web"},
+        {"dat": "file_0000000024b47208a6ee14f9719edeb5.dat", "path": "web-app/src/components/PPGAnalysisCanvas.tsx", "title": "PPGAnalysisCanvas — annotated PPG analysis", "role": "web"},
+        {"dat": "file_0000000099b87208ade502ff8f51c965.dat", "path": "web-app/src/components/PatientDirectory.tsx", "title": "Patient directory grid with motion transitions", "role": "web"},
+        {"dat": "file_00000000cc5871f89a46cd470d45f0fe.dat", "path": "web-app/src/components/IntroScreen.tsx", "title": "Animated intro screen", "role": "web"},
+        {"dat": "file_00000000fbac72089099b52aecf5a842.dat", "path": "web-app/src/lib/utils.ts", "title": "cn() class-merge helper", "role": "web"},
+        {"dat": "file_00000000122c7208abbd0c734f8f606d.dat", "path": "web-app/src/index.css", "title": "Tailwind entry stylesheet", "role": "web"},
+        {"dat": "file_0000000032cc720889b390ec8afdf038.dat", "path": "web-app/package.json", "title": "Vite + React + Tailwind package manifest", "role": "web"},
+        {"dat": "file_0000000002187208a4fb90df01c97c87.dat", "path": "web-app/tsconfig.json", "title": "TypeScript ES2020 config", "role": "web"},
+        {"dat": "file_0000000026d472088ad3a058f552482f.dat", "path": "web-app/vite.config.ts", "title": "Vite config (React, Tailwind, single-file build)", "role": "web"}
+      ]
+    },
+    "esp8266-patient-monitor-mux": {
+      "title": "ESP8266 multi-patient monitor with CD74HC4067 multiplexer",
+      "summary": "Four iterations of one ESP8266 sketch that reads up to ten NTC thermistors through a CD74HC4067 16-channel analog multiplexer and serves a small on-device web dashboard with editable patient names, calibration values and CSV export.",
+      "highlights": [
+        "Self-hosted ESP8266WebServer dashboard, no external backend",
+        "16-channel mux around a single ADC pin (S0–S3 on D1–D4)",
+        "Per-patient name and calibration editing plus CSV download",
+        "Two variants add a live chart endpoint (/data); two are chart-free"
+      ],
+      "caveats": [
+        "Variant order is unknown — the uploads carry no timestamps, so the -full / -chart / -basic / -template names describe features, not chronology.",
+        "WiFi credentials were hard-coded in three sketches and are redacted here; rotate that hotspot password if the network is still in use."
+      ],
+      "artifacts": [
+        {"dat": "file_00000000262c720ba55acb00183b2d2f.dat", "path": "firmware/esp8266-monitor-full-ajax-chart.cpp", "title": "Largest variant: /data + chart + AJAX refresh (812 lines)", "role": "firmware", "redacted": true},
+        {"dat": "file_00000000795071f8984705f7b403e869.dat", "path": "firmware/esp8266-monitor-chart.cpp", "title": "Chart variant with /data endpoint (696 lines)", "role": "firmware", "redacted": true},
+        {"dat": "file_00000000758c71f899c2d686ea413a5a.dat", "path": "firmware/esp8266-monitor-basic.cpp", "title": "Chart-free variant (569 lines)", "role": "firmware", "redacted": true},
+        {"dat": "file_00000000df1871fa8397b77aafee2a6f.dat", "path": "firmware/esp8266-monitor-template.cpp", "title": "Chart-free variant with placeholder WiFi credentials (571 lines)", "role": "firmware"}
+      ]
+    },
+    "esp32-audio-player": {
+      "title": "ESP32 audio playback — Helix MP3 decoder",
+      "summary": "A C++ adapter header that wires the Helix fixed-point MP3 decoder into an ESP32 audio pipeline, plus two Arduino DFPlayer Mini sketches and the circuit diagram kept in the Google Drive folder. The matching audio clips are preserved under media/audio/.",
+      "highlights": [
+        "Helix MP3 decoder wrapper header (CommonHelix, mp3common, mp3dec)",
+        "Two DFPlayer Mini wiring sketches recovered from Google Drive",
+        "Circuit diagram (PNG) preserved with its provenance note",
+        "Two short MP3 clips that travelled with the same upload"
+      ],
+      "caveats": [
+        "The decoder header depends on libhelix-mp3 sources that were not part of the upload.",
+        "The sketches target different pin maps; compare them before flashing."
+      ],
+      "artifacts": [
+        {"dat": "file_000000009a7c71fa941dd455c7620aaa.dat", "path": "firmware/helix-mp3-decoder.h", "title": "Helix MP3 decoder adapter header", "role": "firmware"}
+      ]
+    },
+    "esp32-thermistor-adc": {
+      "title": "ESP32 thermistor calibration — raw ADC characterisation",
+      "summary": "A standalone ESP-IDF/Arduino sketch that sweeps the ESP32 ADC with esp_adc_cal, reports raw-versus-calibrated millivolts and derives thermistor temperature for a 100 kΩ divider.",
+      "highlights": [
+        "ADC1 channel 3 with a 100 kΩ series resistor",
+        "Raw and calibrated voltage reporting for calibration work",
+        "Beta-model temperature conversion"
+      ],
+      "caveats": [
+        "Calibration constants are specific to the physical board used; re-run the sweep before relying on the numbers."
+      ],
+      "artifacts": [
+        {"dat": "file-NuAD51C94MemxsqfLtzFHb.dat", "path": "firmware/esp32-thermistor-adc-calibration.cpp", "title": "Raw ADC characterisation for a thermistor divider", "role": "firmware"}
+      ]
+    },
+    "engineering-notes": {
+      "title": "Engineering notes — coil driver, KiCad reference, leak-detector research",
+      "summary": "Reference documents rather than code: revised IRLZ44N wireless coil-driver notes, a KiCad 10 shortcut/action reference, and a survey of flood and water-leak detectors.",
+      "highlights": [
+        "IRLZ44N coil-driver notes with corrected MOSFET/PWM claims and LC calculations",
+        "KiCad 10.0.4 shortcut reference transcribed from the installed tool",
+        "Flood/leak detector product survey captured as CSV"
+      ],
+      "caveats": [
+        "These are notes and research, not validated designs or purchasing advice."
+      ],
+      "artifacts": [
+        {"dat": "file_00000000b2887207be39704366d0b9e0.dat", "path": "notes/irlz44n-coil-driver-notes.html", "title": "IRLZ44N wireless TX coil driver — revised notes", "role": "notes"},
+        {"dat": "file_000000008e1482118d3f7bbe0b28e9a4.dat", "path": "notes/kicad-10-shortcuts-reference.txt", "title": "KiCad 10.0.4 shortcuts and actions reference", "role": "notes"},
+        {"dat": "file_0000000036dc72088d101e6dce4e43d7.dat", "path": "notes/flood-water-leak-detector-research.csv", "title": "Flood and water-leak detector survey", "role": "notes"}
+      ]
+    },
+    "workstation-logs": {
+      "title": "Workstation logs — Windows audio devices and a KiCad install session",
+      "summary": "Terminal and CSV captures from a Windows 10 machine: the audio endpoint inventory used for DroidCam troubleshooting, and a KiCad installation/cleanup session with registry and service commands.",
+      "highlights": [
+        "Audio device inventory (USB Audio, Bluetooth headset, Rockerz 330ANC)",
+        "KiCad install session: registry cleanup, service queries, driver checks"
+      ],
+      "caveats": [
+        "Contains machine-specific paths and device identifiers; review before reusing the logs elsewhere."
+      ],
+      "artifacts": [
+        {"dat": "file_0000000095d08208bdb18cbff042a2b3.dat", "path": "logs/windows-kicad-install-session.log", "title": "Windows terminal session during KiCad installation", "role": "log"},
+        {"dat": "file_0000000014b471fab837411d781f4bce.dat", "path": "logs/audio-devices.csv", "title": "Audio endpoint inventory (DroidCam troubleshooting)", "role": "log"}
+      ]
+    },
+    "prompt-fragments": {
+      "title": "Prompt fragments — pasted request text",
+      "summary": "The one artifact that carries the user's own prompt wording rather than generated code: a CSV of pasted requests and follow-ups captured during earlier work. It is the only genuine 'chat' trace in the upload, and it is a paste, not a transcript.",
+      "highlights": [
+        "Pasted prompt text preserved verbatim",
+        "Cross-referenced from docs/recoverable-fragments.md"
+      ],
+      "caveats": [
+        "This is not a conversation export: there are no speaker roles, timestamps or assistant turns."
+      ],
+      "artifacts": [
+        {"dat": "file_00000000dfb871fab99ac17eed2f9519.dat", "path": "prompts/pasted-prompts.csv", "title": "Pasted prompt text (CSV)", "role": "prompt"}
+      ]
+    }
+  },
+  "external": [
+    {
+      "path": "external/google-drive/firmware/esp32-dfplayer-mini.ino",
+      "title": "ESP32 DFPlayer Mini interface sketch",
+      "drive_file_id": "1ZXEKZxr_Bsj_oyYje0L3kEbPdDfoFYuo",
+      "notes": "external-google-drive/notes/esp32-interface-df-player-mini.md"
+    },
+    {
+      "path": "external/google-drive/firmware/dfplayer-mini-basic.ino",
+      "title": "DFPlayer Mini Arduino sketch",
+      "drive_file_id": "1i0mtgmK175qKYOJAn_yGkb6cOTYsUKD2",
+      "notes": "external-google-drive/notes/df-player-mini-arduino.md"
+    },
+    {
+      "path": "external/google-drive/assets/circuit-diagram.png",
+      "title": "Circuit diagram (DFPlayer Mini / ESP32 audio wiring)",
+      "drive_file_id": "1Cxml0qjzqg1sLnZ5xxEIVrG8jcwTzJJN",
+      "notes": "external-google-drive/notes/circuit-diagram.md"
+    }
+  ]
+}

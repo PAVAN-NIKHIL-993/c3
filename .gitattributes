@@ -1,0 +1,11 @@
+# Original blobs and media are opaque binary payloads: never diff, never re-encode.
+sources/original-dat/*.dat binary
+media/** binary
+external/google-drive/assets/*.png binary
+
+# Terminal logs keep their original CRLF line endings.
+*.log -text
+recovered/workstation-logs/logs/*.log -text
+
+# Keep the generated inventory out of language statistics.
+manifest/*.csv linguist-documentation
